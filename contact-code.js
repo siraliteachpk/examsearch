@@ -1,6 +1,6 @@
 // =========================================================================
 // CONFIGURATION: Apna Google Apps Script Web App URL yahan paste karein
-const CONTACT_SCRIPT_URL = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL";
+const CONTACT_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwyFA_UD2vVx_wpld-x9d2jbt1WMCdUDurtRhR-3WlqytRXK1GSy85wG5BX6p12Djj0gA/exec";
 const WHATSAPP_NUMBER = "923181189084";
 // =========================================================================
 
