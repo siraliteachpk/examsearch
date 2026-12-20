@@ -3,15 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study Guides & Exam Preparation Tips - ExamSearch Pakistan</title>
-    <meta name="description" content="Board exam preparation guides, paper presentation tips, and study schedules for Karachi Board, Federal Board, and Punjab Board students.">
-    <link rel="canonical" href="https://examsearch.online/guides.html">
+    <title>Study Guides, Syllabus & Mark Schemes (56 Subjects) | ExamSearch Pakistan</title>
+    <meta name="description" content="Explore subject-wise study guides, paper structures, mark schemes, and syllabus details for O/A Levels, Karachi Board, AKU-EB, and Federal Board.">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+    <link rel="canonical" href="https://examsearch.online/">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="ExamSearch Pakistan - Board Past Papers & Notes">
+    <meta property="og:description" content="Find repeated board exam questions by year with written answers, labeled diagrams, PDFs, and video lectures.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://examsearch.online/">
+
+    <!-- Bootstrap 5 CSS & Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- PapaParse CSV Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+
+    <!-- Static FAQ Schema for Google Rich Results -->
+    <script type="application/ld+json" id="staticFaqSchema">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are these past papers updated according to the latest board syllabus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, our database is regularly updated after every annual board examination to include the newest exam years and latest syllabus topics for Karachi Board, Federal Board, and Punjab Boards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I view text answers, diagrams, PDFs, and video lectures?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Select your Board, Class, and Subject, search any topic or keyword, and click Show Answer to open written explanations, labeled diagrams, PDF notes, and video lectures in one popup."
+          }
+        }
+      ]
+    }
+    </script>
+    <!-- Dynamic Schema Container for Loaded Questions (Google Readable) -->
+    <script type="application/ld+json" id="dynamicFaqSchema">{}</script>
+
     <style>
         body { background-color: #f8f9fa; color: #212529; display: flex; flex-direction: column; min-height: 100vh; }
         .navbar-brand { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.5px; }
+        .hero-section { background: linear-gradient(135deg, #ffffff 0%, #eef4ff 100%); border-bottom: 1px solid #e3e6ea; }
+        .search-input-group { max-width: 720px; margin: 0 auto; }
+        .search-input { border-radius: 50px 0 0 50px !important; padding: 14px 24px; border-right: none; font-size: 1.05rem; }
+        .search-input:focus { box-shadow: none; border-color: #0d6efd; }
+        .search-icon-btn { border-radius: 0 50px 50px 0 !important; background: #fff; border: 1px solid #ced4da; border-left: none; padding-right: 22px; color: #0d6efd; }
+        .question-card { border: 1px solid #e5e7eb; transition: 0.2s; }
+        .question-card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.07) !important; }
+        .ans-text-box { background-color: #f8f9fa; border-left: 4px solid #0d6efd; white-space: pre-wrap; line-height: 1.7; }
+        .media-frame { width: 100%; height: 420px; border-radius: 8px; border: 1px solid #dee2e6; }
+        .q-preview-img { max-height: 180px; object-fit: contain; border-radius: 6px; border: 1px solid #dee2e6; }
+        .seo-details summary { cursor: pointer; font-size: 0.85rem; color: #6c757d; user-select: none; }
+        .seo-details p { font-size: 0.9rem; color: #495057; background: #f8f9fa; padding: 10px; border-radius: 6px; margin-top: 8px; white-space: pre-wrap; }
         footer { margin-top: auto; }
+    </style>
+
+    <style>
+        .card-hover { transition: transform 0.2s, box-shadow 0.2s; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.08) !important; }
     </style>
 </head>
 <body>
@@ -24,94 +85,743 @@
             </button>
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="guides.html">Study Guides</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="guides.html">Study Guides</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                 </ul>
-                <a href="index.html" class="btn btn-primary btn-sm fw-semibold"><i class="bi bi-search me-1"></i> Search Past Papers</a>
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill" id="activeCriteriaText">Loading Index...</span>
+                    <button class="btn btn-outline-primary btn-sm fw-semibold" onclick="openCriteriaModal()">Change Criteria</button>
+                </div>
             </div>
         </div>
     </nav>
 
-    <header class="bg-white border-bottom py-5 text-center">
-        <div class="container">
-            <h1 class="fw-bold display-6">Board Exam Study Guides & Preparation Tips</h1>
-            <p class="lead text-secondary mb-0">Proven strategies for Matric (9th & 10th) and Intermediate (11th & 12th) students across Pakistan</p>
-        </div>
-    </header>
-
-    <main class="container my-5" style="max-width: 900px;">
-
-        <article class="card border-0 shadow-sm mb-4">
-            <div class="card-body p-4">
-                <span class="badge bg-primary-subtle text-primary mb-2">Exam Strategy</span>
-                <h2 class="h4 fw-bold">1. How to Use 10-Year Past Papers Effectively for Board Exams</h2>
-                <p class="text-secondary">
-                    Many students simply memorize past papers without understanding the question pattern. The smartest approach is to categorize questions by frequency. When a topic appears in 2018, 2021, 2023, and 2024, it is a core syllabus concept that examiners love to test.
-                </p>
-                <ul class="text-secondary mb-0">
-                    <li><strong>Step 1:</strong> Start with questions repeated 3 or more times in the last 10 years.</li>
-                    <li><strong>Step 2:</strong> Write down the formulas and definitions in a separate revision register.</li>
-                    <li><strong>Step 3:</strong> Practice solving at least two full-length past papers under timed exam conditions before your final date sheet begins.</li>
-                </ul>
+    <main class="container my-5 flex-grow-1">
+        
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Board &amp; Cambridge Exam Study Guides</h1>
+        <p class="text-muted">Apna board aur subject select karein &mdash; paper pattern, mark schemes, exam dates aur syllabus curriculum dekhein</p>
+    </div>
+    
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                <h2 class="h4 fw-bold mb-0">Cambridge A Levels (AS & A2)</h2>
+                <span class="badge bg-secondary">5 Subjects</span>
             </div>
-        </article>
-
-        <article class="card border-0 shadow-sm mb-4">
-            <div class="card-body p-4">
-                <span class="badge bg-success-subtle text-success mb-2">Paper Presentation</span>
-                <h2 class="h4 fw-bold">2. Board Paper Presentation Tips to Gain Extra Marks</h2>
-                <p class="text-secondary">
-                    In Karachi Board (BSEK/BIEK), Federal Board (FBISE), and Punjab Boards, neat presentation makes it easier for the examiner to award full marks on descriptive answers.
-                </p>
-                <ul class="text-secondary mb-0">
-                    <li><strong>Use Cut Markers Properly:</strong> Use a 604 or 605 blue/black marker for main headings and subheadings, and keep the body text neat with a ballpoint or ink pen.</li>
-                    <li><strong>Draw Labeled Diagrams:</strong> Always draw neat pencil diagrams with clear horizontal labels in Physics, Chemistry, and Biology—even if the question only briefly mentions the mechanism.</li>
-                    <li><strong>Highlight Final Numerical Answers:</strong> In Mathematics and Physics numericals, write "Given Data", "Formula", and "Calculation" clearly, and enclose the final answer with its SI unit inside a box.</li>
-                </ul>
+            <div class="row g-3">
+                
+            <div class="col-md-4 col-lg-3">
+                <a href="alevel-physics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-success mb-2">Cambridge A Levels</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">A Level Physics (9702)</h5>
+                            <p class="card-text text-muted small">Mechanics, Fields, Quantum Physics & Paper 5 Planning</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
             </div>
-        </article>
-
-        <article class="card border-0 shadow-sm mb-4">
-            <div class="card-body p-4">
-                <span class="badge bg-warning-subtle text-warning-emphasis mb-2">Science Subjects</span>
-                <h2 class="h4 fw-bold">3. Mastering Physics Derivations and Numericals</h2>
-                <p class="text-secondary">
-                    Physics is often considered challenging because it combines theory with mathematics. To score 85+ in Matric or Inter Physics, break your preparation into three parts:
-                </p>
-                <p class="text-secondary mb-0">
-                    First, memorize exact statements of laws (such as Newton's Laws, Ohm's Law, and Coulomb's Law). Second, practice step-by-step mathematical derivations by writing each step aloud so you understand why one equation leads to the next. Finally, solve textbook examples first, as board numericals are frequently taken directly from solved book examples with slightly changed values.
-                </p>
+            <div class="col-md-4 col-lg-3">
+                <a href="alevel-chemistry.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-success mb-2">Cambridge A Levels</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">A Level Chemistry (9701)</h5>
+                            <p class="card-text text-muted small">Physical, Inorganic, Organic Mechanisms & Energetics</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
             </div>
-        </article>
-
-        <article class="card border-0 shadow-sm mb-4">
-            <div class="card-body p-4">
-                <span class="badge bg-info-subtle text-info-emphasis mb-2">Time Management</span>
-                <h2 class="h4 fw-bold">4. Ideal 3-Hour Exam Time Division Plan</h2>
-                <p class="text-secondary">
-                    Running out of time during the last 20 minutes is one of the biggest reasons students lose marks on long questions. Follow this simple time-allocation rule for a 3-hour (180-minute) paper:
-                </p>
-                <ul class="text-secondary mb-0">
-                    <li><strong>MCQs Section (20 Minutes):</strong> Read each statement twice carefully before filling the bubble sheet.</li>
-                    <li><strong>Short Questions (75 Minutes):</strong> Spend roughly 6 to 7 minutes per short question; keep answers concise and to the point.</li>
-                    <li><strong>Long/Descriptive Questions (70 Minutes):</strong> Dedicate 20–22 minutes per detailed question including diagrams.</li>
-                    <li><strong>Final Revision (15 Minutes):</strong> Check question numbers, underline important headings, and verify units in numericals.</li>
-                </ul>
+            <div class="col-md-4 col-lg-3">
+                <a href="alevel-computer-science.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-success mb-2">Cambridge A Levels</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">A Level Computer Science (9618)</h5>
+                            <p class="card-text text-muted small">Programming, Data Structures, Recursion & System Architecture</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
             </div>
-        </article>
-
-        <article class="card border-0 shadow-sm mb-4">
-            <div class="card-body p-4">
-                <span class="badge bg-danger-subtle text-danger mb-2">SLO Based Exams</span>
-                <h2 class="h4 fw-bold">5. Understanding Federal Board (FBISE) SLO-Based Examination Pattern</h2>
-                <p class="text-secondary mb-0">
-                    Under the Student Learning Outcomes (SLO) system introduced by FBISE and adopted gradually by other boards, questions test conceptual understanding rather than rote memorization. Instead of asking "Define Hybridization", an SLO question might ask "Why does Methane form a tetrahedral angle of 109.5°?". Always focus on the <em>"Why"</em> and <em>"How"</em> behind every scientific concept.
-                </p>
+            <div class="col-md-4 col-lg-3">
+                <a href="alevel-biology.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-success mb-2">Cambridge A Levels</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">A Level Biology (9700)</h5>
+                            <p class="card-text text-muted small">Cell Structure, Genetics, Homeostasis & Data Analysis</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
             </div>
-        </article>
-
+            <div class="col-md-4 col-lg-3">
+                <a href="alevel-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-success mb-2">Cambridge A Levels</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">A Level Mathematics (9709)</h5>
+                            <p class="card-text text-muted small">Pure Mathematics (P1 & P3), Mechanics (M1) & Statistics (S1)</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            </div>
+        </section>
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                <h2 class="h4 fw-bold mb-0">Cambridge O Levels (CAIE)</h2>
+                <span class="badge bg-secondary">6 Subjects</span>
+            </div>
+            <div class="row g-3">
+                
+            <div class="col-md-4 col-lg-3">
+                <a href="olevel-physics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-primary mb-2">Cambridge O Levels</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">O Level Physics (5054)</h5>
+                            <p class="card-text text-muted small">Kinematics, Thermal Physics, Waves, Electricity & Nuclear Physics</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="olevel-chemistry.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-primary mb-2">Cambridge O Levels</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">O Level Chemistry (5070)</h5>
+                            <p class="card-text text-muted small">Moles, Electrolysis, Periodic Table, Acids/Bases & Organic Chemistry</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="olevel-biology.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-primary mb-2">Cambridge O Levels</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">O Level Biology (5090)</h5>
+                            <p class="card-text text-muted small">Human Physiology, Plant Biology, Ecology & Inheritance</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="olevel-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-primary mb-2">Cambridge O Levels</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">O Level Mathematics (4024)</h5>
+                            <p class="card-text text-muted small">Algebra, Geometry, Trigonometry, Vectors, Matrices & Probability</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="olevel-additional-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-primary mb-2">Cambridge O Levels</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">O Level Additional Mathematics (4037)</h5>
+                            <p class="card-text text-muted small">Calculus (Differentiation & Integration), Logarithms & Permutations</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="olevel-computer-science.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-primary mb-2">Cambridge O Levels</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">O Level Computer Science (2210)</h5>
+                            <p class="card-text text-muted small">Binary Systems, Hardware, Pseudocode, Flowcharts & Databases</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            </div>
+        </section>
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                <h2 class="h4 fw-bold mb-0">Karachi Board (BSEK - Class 9th & 10th)</h2>
+                <span class="badge bg-secondary">5 Subjects</span>
+            </div>
+            <div class="row g-3">
+                
+            <div class="col-md-4 col-lg-3">
+                <a href="karachi-board-9-chemistry.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-danger mb-2">Karachi Board</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Class 9 Chemistry (BSEK)</h5>
+                            <p class="card-text text-muted small">Atomic Structure, Chemical Bonding, Solutions & Electrochemistry</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="karachi-board-9-computer-science.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-danger mb-2">Karachi Board</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Class 9 Computer Science (BSEK)</h5>
+                            <p class="card-text text-muted small">Fundamentals of Computer, Operating Systems, MS Office & HTML</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="karachi-board-9-biology.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-danger mb-2">Karachi Board</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Class 9 Biology (BSEK)</h5>
+                            <p class="card-text text-muted small">Biodiversity, Cell Cycle, Enzymes, Bioenergetics & Nutrition</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="karachi-board-10-physics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-danger mb-2">Karachi Board</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Class 10 Physics (BSEK)</h5>
+                            <p class="card-text text-muted small">Simple Harmonic Motion, Waves, Geometrical Optics & Electricity</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="karachi-board-10-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-danger mb-2">Karachi Board</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Class 10 Mathematics (BSEK)</h5>
+                            <p class="card-text text-muted small">Quadratic Equations, Partial Fractions, Circle Theorems & Trigonometry</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            </div>
+        </section>
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                <h2 class="h4 fw-bold mb-0">AKU-EB (Aga Khan University Examination Board - 9th to 12th)</h2>
+                <span class="badge bg-secondary">20 Subjects</span>
+            </div>
+            <div class="row g-3">
+                
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-9th-chemistry.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 9th Chemistry</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 9th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-9th-physics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 9th Physics</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 9th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-9th-computer-science.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 9th Computer Science</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 9th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-9th-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 9th Mathematics</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 9th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-9th-biology.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 9th Biology</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 9th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-10th-chemistry.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 10th Chemistry</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 10th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-10th-physics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 10th Physics</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 10th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-10th-computer-science.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 10th Computer Science</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 10th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-10th-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 10th Mathematics</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 10th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-10th-biology.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 10th Biology</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 10th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-11th-chemistry.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 11th Chemistry</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 11th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-11th-physics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 11th Physics</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 11th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-11th-computer-science.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 11th Computer Science</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 11th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-11th-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 11th Mathematics</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 11th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-11th-biology.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 11th Biology</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 11th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-12th-chemistry.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 12th Chemistry</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 12th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-12th-physics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 12th Physics</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 12th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-12th-computer-science.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 12th Computer Science</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 12th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-12th-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 12th Mathematics</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 12th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="akueb-12th-biology.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-info text-dark mb-2">AKU-EB</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">AKU-EB Class 12th Biology</h5>
+                            <p class="card-text text-muted small">SLO-based Paper 1 (MCQs) & Paper 2 (CRQs/ERQs) Study Guide for Class 12th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            </div>
+        </section>
+        <section class="mb-5">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                <h2 class="h4 fw-bold mb-0">Federal Board FBISE (Class 9th to 12th)</h2>
+                <span class="badge bg-secondary">20 Subjects</span>
+            </div>
+            <div class="row g-3">
+                
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-9th-chemistry.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 9th Chemistry</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 9th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-9th-physics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 9th Physics</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 9th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-9th-computer-science.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 9th Computer Science</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 9th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-9th-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 9th Mathematics</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 9th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-9th-biology.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 9th Biology</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 9th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-10th-chemistry.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 10th Chemistry</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 10th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-10th-physics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 10th Physics</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 10th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-10th-computer-science.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 10th Computer Science</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 10th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-10th-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 10th Mathematics</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 10th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-10th-biology.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 10th Biology</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 10th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-11th-chemistry.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 11th Chemistry</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 11th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-11th-physics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 11th Physics</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 11th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-11th-computer-science.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 11th Computer Science</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 11th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-11th-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 11th Mathematics</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 11th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-11th-biology.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 11th Biology</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 11th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-12th-chemistry.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 12th Chemistry</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 12th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-12th-physics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 12th Physics</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 12th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-12th-computer-science.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 12th Computer Science</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 12th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-12th-mathematics.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 12th Mathematics</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 12th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <a href="fbise-12th-biology.html" class="card h-100 border-0 shadow-sm text-decoration-none card-hover">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <span class="badge bg-warning text-dark mb-2">Federal Board FBISE</span>
+                            <h5 class="card-title fw-bold text-dark fs-6">Federal Board Class 12th Biology</h5>
+                            <p class="card-text text-muted small">FBISE SLO-Based Exam Pattern, E-Sheet Tips & Past Papers for Class 12th</p>
+                        </div>
+                        <span class="text-primary small fw-semibold mt-auto pt-2">View Syllabus &amp; Guide &rarr;</span>
+                    </div>
+                </a>
+            </div>
+            </div>
+        </section>
     </main>
 
     <footer class="bg-white border-top py-4 text-center text-muted small">
@@ -124,11 +834,10 @@
                 <a href="privacy-policy.html" class="text-decoration-none text-secondary">Privacy Policy</a>
                 <a href="disclaimer.html" class="text-decoration-none text-secondary">Disclaimer</a>
             </div>
-            <div>&copy; <span id="yearSpan"></span> ExamSearch Pakistan (examsearch.online). All Rights Reserved.</div>
+            <div>&copy; <span id="yearSpan"></span> ExamSearch Pakistan. All Rights Reserved.</div>
         </div>
     </footer>
 
-    <script>document.getElementById("yearSpan").innerText = new Date().getFullYear();</script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
