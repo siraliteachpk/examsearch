@@ -4,18 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us - ExamSearch Pakistan</title>
-    <!-- Apne GitHub username ke mutabiq URL update karein -->
-    <link rel="canonical" href="https://github.io">
-
-    
-    <!-- Bootstrap 5 CSS -->
+    <meta name="description" content="Contact ExamSearch Pakistan for past paper requests, study notes feedback, or academic support.">
+    <link rel="canonical" href="https://examsearch.online/contact.html">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Bootstrap Icons CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
-    
     <style>
         body { background-color: #f8f9fa; color: #212529; display: flex; flex-direction: column; min-height: 100vh; }
-        .navbar-brand { font-weight: 800; font-size: 1.5rem; }
+        .navbar-brand { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.5px; }
         footer { margin-top: auto; }
     </style>
 </head>
@@ -24,7 +19,9 @@
     <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top shadow-sm">
         <div class="container">
             <a class="navbar-brand text-primary" href="index.html"><i class="bi bi-mortarboard-fill me-1"></i>Exam<span class="text-danger">Search</span></a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
             <div class="collapse navbar-collapse" id="mainNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0 fw-semibold">
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
@@ -32,62 +29,52 @@
                     <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
                     <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
                 </ul>
-                <a href="index.html" class="btn btn-outline-primary btn-sm fw-semibold">Search Past Papers</a>
             </div>
         </div>
     </nav>
 
-    <main class="container my-5" style="max-width: 900px;">
-        <div class="row g-4">
-            <div class="col-md-5">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="card-body p-4">
-                        <h1 class="h3 fw-bold text-primary mb-3">Contact Us</h1>
-                        <p class="text-secondary">Have a question about a solved past paper, spotted a typo, or want to request notes for a specific subject or board? Reach out to us directly:</p>
-                        <ul class="list-group list-group-flush mb-4">
-                            <li class="list-group-item px-0"><i class="bi bi-envelope-fill text-primary me-2"></i><strong>Email:</strong> siraliteach@gmail.com</li>
-                            <li class="list-group-item px-0"><i class="bi bi-whatsapp text-success me-2"></i><strong>WhatsApp:</strong> +92 318 1189084</li>
-                            <li class="list-group-item px-0"><i class="bi bi-youtube text-danger me-2"></i><strong>YouTube Channel:</strong> Easy Lessons by Sir Ali</li>
-                            <li class="list-group-item px-0"><i class="bi bi-geo-alt-fill text-primary me-2"></i><strong>Location:</strong> Karachi, Pakistan</li>
-                        </ul>
-                        <p class="text-secondary small mb-0">We aim to respond to all student and teacher inquiries within 24 to 48 hours.</p>
-                    </div>
-                </div>
+    <main class="container my-5" style="max-width: 750px;">
+        <div class="card border-0 shadow-sm p-4 p-md-5">
+            <h1 class="fw-bold text-primary mb-2">Contact Us</h1>
+            <p class="text-secondary mb-4">Have a question, feedback, or want to request past papers for a specific board or subject? Send us a message below.</p>
+            
+            <div class="alert alert-primary d-flex align-items-center mb-3">
+                <i class="bi bi-envelope-fill fs-5 me-2"></i>
+                <div><strong>Email Support:</strong> support@examsearch.online</div>
             </div>
 
-            <div class="col-md-7">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-body p-4">
-                        <h2 class="h4 fw-bold text-dark mb-3">Send Us a Message</h2>
-
-                        <div id="formAlert" class="alert alert-success d-none fw-semibold" role="alert">
-                            <i class="bi bi-check-circle-fill me-2"></i>Team Exam Search will contact you soon
-                        </div>
-
-                        <form id="contactForm">
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold small">Full Name *</label>
-                                <input type="text" name="name" id="userName" class="form-control" placeholder="Enter your name" required>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold small">Email Address *</label>
-                                <input type="email" name="email" id="userEmail" class="form-control" placeholder="Enter your email" required>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold small">Board / Class / Subject *</label>
-                                <input type="text" name="subject" id="userSubject" class="form-control" placeholder="e.g., Karachi Board 10th Physics" required>
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label fw-semibold small">Your Message *</label>
-                                <textarea name="message" id="userMessage" rows="4" class="form-control" placeholder="Write your question or request here..." required></textarea>
-                            </div>
-                            <button type="submit" id="submitBtn" class="btn btn-primary w-100 fw-bold py-2">
-                                <i class="bi bi-send-fill me-1"></i> Send Message
-                            </button>
-                        </form>
-                    </div>
-                </div>
+            <div class="alert alert-success d-flex align-items-center mb-4">
+                <i class="bi bi-whatsapp fs-5 me-2"></i>
+                <div><strong>WhatsApp Support:</strong> <a href="https://wa.me/923181189084?text=Assalam-o-Alaikum%20Team%20ExamSearch,%20I%20need%20help%20regarding%20past%20papers." target="_blank" rel="noopener" class="alert-link">+92 318 1189084</a></div>
             </div>
+
+            <!-- AJAX Success / Status Message Box -->
+            <div id="formResponseBox" class="alert alert-success d-none fw-semibold" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i><span id="formResponseText">Team Exam Search will contact you soon</span>
+            </div>
+
+            <form id="contactForm">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Your Name</label>
+                    <input type="text" id="userName" name="Name" class="form-control" required placeholder="Enter your full name">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email Address</label>
+                    <input type="email" id="userEmail" name="Email" class="form-control" required placeholder="name@example.com">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Message / Subject Request</label>
+                    <textarea id="userMessage" name="Message" rows="5" class="form-control" required placeholder="Write your message or requested subject here..."></textarea>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="submit" id="submitBtn" class="btn btn-primary px-4 py-2 fw-bold">
+                        <i class="bi bi-send me-1"></i> Send Message
+                    </button>
+                    <button type="button" id="whatsappBtn" onclick="sendToWhatsApp()" class="btn btn-success px-4 py-2 fw-bold">
+                        <i class="bi bi-whatsapp me-1"></i> Send via WhatsApp
+                    </button>
+                </div>
+            </form>
         </div>
     </main>
 
@@ -101,13 +88,80 @@
                 <a href="privacy-policy.html" class="text-decoration-none text-secondary">Privacy Policy</a>
                 <a href="disclaimer.html" class="text-decoration-none text-secondary">Disclaimer</a>
             </div>
-            <div>&copy; <span id="yearSpan"></span> ExamSearch Pakistan. All Rights Reserved.</div>
+            <div>&copy; <span id="yearSpan"></span> ExamSearch Pakistan (examsearch.online). All Rights Reserved.</div>
         </div>
     </footer>
 
-    <!-- Bootstrap 5 JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="contact-code.js"></script>
+    <script>
+        document.getElementById("yearSpan").innerText = new Date().getFullYear();
 
+        // =========================================================================
+        // APNE GOOGLE APPS SCRIPT KA DEPLOYED WEB APP URL YAHAN PASTE KAREIN:
+        const APPS_SCRIPT_WEB_APP_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+        const WHATSAPP_NUMBER = "923181189084";
+        // =========================================================================
+
+        function buildWhatsAppUrl(name, email, message) {
+            const preWrittenText = `Assalam-o-Alaikum Team ExamSearch!%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Message:* ${encodeURIComponent(message)}`;
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${preWrittenText}`;
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById("userName").value.trim() || "Student";
+            const email = document.getElementById("userEmail").value.trim() || "Not provided";
+            const message = document.getElementById("userMessage").value.trim() || "Assalam-o-Alaikum, I need help regarding past papers.";
+            window.open(buildWhatsAppUrl(name, email, message), "_blank");
+        }
+
+        document.getElementById("contactForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("userName").value.trim();
+            const email = document.getElementById("userEmail").value.trim();
+            const message = document.getElementById("userMessage").value.trim();
+
+            const submitBtn = document.getElementById("submitBtn");
+            const responseBox = document.getElementById("formResponseBox");
+            const responseText = document.getElementById("formResponseText");
+
+            if (APPS_SCRIPT_WEB_APP_URL === "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE") {
+                alert("Please paste your Google Apps Script Web App URL in contact.html first!");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Sending...`;
+
+            const formData = new URLSearchParams();
+            formData.append("Name", name);
+            formData.append("Email", email);
+            formData.append("Message", message);
+
+            fetch(APPS_SCRIPT_WEB_APP_URL, {
+                method: "POST",
+                mode: "no-cors",
+                body: formData
+            })
+            .then(() => {
+                // Show success message without page refresh
+                responseText.innerText = "Team Exam Search will contact you soon";
+                responseBox.classList.remove("d-none");
+
+                // Open pre-written WhatsApp message automatically
+                window.open(buildWhatsAppUrl(name, email, message), "_blank");
+
+                // Reset form and button
+                document.getElementById("contactForm").reset();
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="bi bi-send me-1"></i> Send Message`;
+            })
+            .catch(() => {
+                alert("Network error! Please try again or use the WhatsApp button.");
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="bi bi-send me-1"></i> Send Message`;
+            });
+        });
+    </script>
 </body>
 </html>
