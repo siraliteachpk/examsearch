@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://siraliteachpk.github.io/examsearch/sitemap.xml
+Sitemap: https://examsearch.online/sitemap.xml
