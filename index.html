@@ -452,5 +452,58 @@
             answerModalObj.show();
         }
     </script>
+    <style>
+      /* Text aur Images ko select/copy karne se rokne ke liye */
+      body {
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+      }
+    
+      /* Search bar mein likhne aur copy-paste ki ijazat dene ke liye */
+      input, textarea {
+        -webkit-user-select: text !important;
+        user-select: text !important;
+      }
+    
+      img {
+        pointer-events: none;
+        -webkit-user-drag: none;
+      }
+    
+      /* Images ke upar ExamSearch Watermark lagane ke liye */
+      .question-card .mb-3,
+      #secQImage,
+      #secAImage {
+        position: relative;
+        display: inline-block;
+        overflow: hidden;
+      }
+    
+      .question-card .mb-3::after,
+      #secQImage::after,
+      #secAImage::after {
+        content: "ExamSearch";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) rotate(-18deg);
+        font-size: 28px;
+        font-weight: bold;
+        color: rgba(0, 0, 0, 0.12); /* Halka gray rang taake sawal parhne mein masla na ho */
+        pointer-events: none;
+        white-space: nowrap;
+        z-index: 10;
+      }
+    
+      /* Print (Ctrl + P) karne par page khali dikhane ke liye */
+      @media print {
+        body {
+          display: none !important;
+        }
+      }
+    </style>
+
 </body>
 </html>
