@@ -412,17 +412,18 @@
         }
 
         function formatDriveUrl(url, type) {
-    if (!url) return "";
-    const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-    if (match && match[1]) {
-        const id = match[1];
-        if (type === "image") {
-            return "https://lh3" + "about:sanitized" + id;
+            if (!url) return "";
+            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+            if (match && match[1]) {
+            const id = match[1];
+            if (type === "image") {
+            return `https://googleusercontent.com{id}`;
+            }
+            return `https://google.com{id}/preview`;
+            }
+            return url;
         }
-        return "https://drive" + "about:sanitized" + id + "/preview";
-    }
-    return url;
-}
+
 
 
 
