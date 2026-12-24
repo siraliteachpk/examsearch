@@ -376,28 +376,61 @@
             renderPaginationControls(totalPages);
         }
 
-        function renderPaginationControls(totalPages) {
+        function renderPaginationControls(currentPage, totalPages) {
             const nav = document.getElementById("paginationNav");
             const list = document.getElementById("paginationList");
-
+        
             if (totalPages <= 1) {
                 nav.classList.add("d-none");
                 return;
             }
-
+        
             nav.classList.remove("d-none");
+            
+            // Bootstrap flex-wrap aur justify-content-center lagaya hai taake mobile par bhi bahar na nikle
+            list.className = "pagination justify-content-center flex-wrap";
+        
             let html = `<li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
                 <button class="page-link" onclick="changePage(${currentPage - 1})">Previous</button></li>`;
-
-            for (let p = 1; p <= totalPages; p++) {
-                html += `<li class="page-item ${p === currentPage ? 'active' : ''}">
-                    <button class="page-link" onclick="changePage(${p})">${p}</button></li>`;
+        
+            const delta = 1; // Current page ke aage peeche kitne numbers dikhane hain
+            const range = [];
+            const rangeWithDots = [];
+            let l;
+        
+            for (let i = 1; i <= totalPages; i++) {
+                if (i === 1 || i === totalPages || (i >= currentPage - delta && i <= currentPage + delta)) {
+                    range.push(i);
+                }
             }
-
+        
+            for (let i of range) {
+                if (l) {
+                    if (i - l === 2) {
+                        rangeWithDots.push(l + 1);
+                    } else if (i - l !== 1) {
+                        rangeWithDots.push('...');
+                    }
+                }
+                rangeWithDots.push(i);
+                l = i;
+            }
+        
+            for (let page of rangeWithDots) {
+                if (page === '...') {
+                    html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                } else {
+                    html += `<li class="page-item ${page === currentPage ? 'active' : ''}">
+                        <button class="page-link" onclick="changePage(${page})">${page}</button></li>`;
+                }
+            }
+        
             html += `<li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
                 <button class="page-link" onclick="changePage(${currentPage + 1})">Next</button></li>`;
+                
             list.innerHTML = html;
         }
+
 
         function changePage(page) {
             currentPage = page;
